@@ -50,9 +50,9 @@ Razer THX Output Switcher 是一款适用于 Windows 的轻量级工具，用于
 
 ### 当前版本
 
-**v0.9.0-rc.1**
+**v1.0.0**
 
-当前版本已公开发布。不同 Razer 软件版本及音频设备环境下的实际表现可能有所差异，部分兼容性问题可能尚未被发现。
+v1.0.0 为 Razer THX Output Switcher 的首个正式稳定公开版本。本版本增加了快速重复触发保护：在短时间内连续触发切换时，后续重复请求会被静默忽略，从而避免短时间内重复执行多个 THX 输出切换事务。不同 Razer 软件版本及音频设备环境下的实际表现仍可能有所差异。
 
 ---
 
@@ -100,9 +100,9 @@ Keep the complete extracted directory structure intact. Do not move the executab
 
 ### Current Version
 
-**v0.9.0-rc.1**
+**v1.0.0**
 
-The current version has been publicly released. Actual behavior may vary depending on the Razer software version and audio hardware configuration, and some compatibility issues may remain undiscovered.
+v1.0.0 is the first stable public release of Razer THX Output Switcher. This release adds rapid-repeat protection. When switching is triggered multiple times within a short interval, subsequent duplicate requests are silently ignored to avoid multiple THX output-switch transactions being executed in rapid succession. Actual behavior may still vary depending on the Razer software version and audio hardware configuration.
 
 ---
 
