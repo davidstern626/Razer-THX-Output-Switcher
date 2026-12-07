@@ -1,136 +1,56 @@
 # Razer THX Output Switcher
 
-**非官方 Razer THX Spatial Audio 输出设备切换工具**
+**在音箱、耳机等物理输出之间快速切换，正常切换时保留 THX Spatial Audio 为 Windows 默认播放设备。**
 
-**An unofficial output device switcher for Razer THX Spatial Audio.**
+An unofficial Windows utility that switches the physical outputs used by Razer THX Spatial Audio while keeping THX as the Windows default playback device during normal switching.
 
----
+[下载 v2.0.0 / Download v2.0.0](https://github.com/davidstern626/Razer-THX-Output-Switcher/releases/tag/v2.0.0) · [版本历史 / Releases](https://github.com/davidstern626/Razer-THX-Output-Switcher/releases) · [English](#english)
 
-## 🇨🇳 中文介绍
+## 界面展示 / UI Preview
 
-### 项目简介
+| 深色模式：设备管理 / Dark: Device management | 浅色模式：高级设置 / Light: Advanced settings |
+| --- | --- |
+| ![v2.0.0 深色设备管理](https://github.com/user-attachments/assets/c788d00e-48c1-41b6-a9e0-f72402345358) | ![v2.0.0 浅色高级设置](https://github.com/user-attachments/assets/2af53370-e98e-4903-8667-e71d52e1885e) |
 
-Razer THX Output Switcher 是一款适用于 Windows 的轻量级工具，用于快速切换 Razer THX Spatial Audio 所使用的物理音频输出设备。
+截图使用演示设备数据。 / Screenshots use demo device data.
 
-用户可以预先配置多个输出设备及其切换顺序，每次运行程序即可自动切换至下一个设备，无需反复进入 Razer 软件手动选择。
+## v2.0.0 主要功能
 
-例如：
+- **设备轮转与快捷切换：** 自定义参与轮转的设备和顺序，可跳过不可用设备；连续误触时不会反复切换。可在 Synapse 中把切换程序绑定到鼠标侧键。
+- **系统托盘：** 查看当前输出和 THX 状态，从右键菜单切换设备、打开设置或退出；支持最小化到托盘和开机启动。
+- **新版设置：** 中英文、深浅主题、设备别名和自定义图标，支持隐藏离线设备。
+- **一键刷新重置：** 重装 THX 或 Windows 重新识别设备后，可重新发现 THX 并恢复输出绑定。不能唯一匹配时会请你确认。
+- **THX Helper 监控：** 设置程序运行时检查官方 Helper；仅在官方 THX 前端运行、Helper 未运行且文件存在时尝试启动，并限制重试频率。
+- **前台界面同步：** 官方 THX 窗口在前台时，核对并同步输出设备下拉框，不抢焦点；也可启用只读观察。这不涉及应用混音器的播放高亮。
+- **切换保护：** 切换前检查设备和配置。底层结果不确定时停止进一步写入，恢复前需核对锁止记录，不会重放失败的切换。
 
-**扬声器 → 无线耳机 → 其他输出设备 → 扬声器 → ……**
+## 下载与使用
 
-### 主要功能
+1. 打开 [v2.0.0 发行页](https://github.com/davidstern626/Razer-THX-Output-Switcher/releases/tag/v2.0.0)，在 **Assets** 下载 `THX-Output-Switcher_2.0.0.zip`，不要下载 **Source code (zip)**。
+2. 完整解压到固定目录，保留 `components` 文件夹。不要单独移动 EXE。
+3. 打开 `THX_Output_Switcher_Settings.exe`，选择并排序输出设备，然后保存配置。
+4. 从托盘切换，或运行 `THX_Output_Switcher.exe` 轮转到下一个设备。从旧版升级时，如果已绑定 Synapse 侧键，请把绑定路径改到新目录。
 
-- **一键轮转切换：** 每次运行切换程序，按预设顺序切换至下一个输出设备；到达列表末尾后自动从头循环。
-- **多设备自由配置：** 支持选择参与轮转的音频设备，自定义启用状态及切换顺序。
-- **自动跳过不可用设备：** 可选择跳过当前不可用的设备，避免切换至无法使用的输出。
-- **THX 物理输出切换：** 直接切换 THX Spatial Audio 使用的物理音频输出设备，无需手动进入 Razer 软件操作。
-- **保持 Windows 默认输出：** 正常切换过程中，保持 THX Spatial Audio 为 Windows 默认播放设备。
-- **THX 界面同步：** 当 THX 软件界面可访问时，可将界面中的输出设备选择同步至实际切换结果。
-- **图形化设备管理：** 提供独立的 Settings 程序，支持设备发现、配置编辑、顺序调整及保存验证。
-- **安全匹配机制：** 当设备身份存在歧义或配置验证失败时，采用失败关闭机制，避免任意选择错误设备。
+**兼容性：** 面向 Windows 10/11 x64，需已安装且能正常运行的兼容 Razer THX Spatial Audio。不同电脑、驱动和 THX 版本的实机音频表现尚未全面验证。发行包不包含 Razer DLL。
 
-### 系统要求
+[查看 v1.0.0 的旧版首页与截图](https://github.com/davidstern626/Razer-THX-Output-Switcher/tree/v1.0.0#readme)
 
-- 64 位 Windows 系统。
-- 已安装且能够正常工作的 Razer THX Spatial Audio 及其相关软件。
-- 至少两个兼容的物理音频输出设备。
+## English
 
-### 下载与使用
+### What's new in v2.0.0
 
-1. 前往本仓库的 **Releases** 页面，下载最新 Windows ZIP 压缩包。
-2. 将压缩包完整解压至一个固定文件夹。
-3. 运行 `THX_Output_Switcher_Settings.exe`。
-4. 选择需要参与切换的设备，调整启用状态和切换顺序。
-5. 点击 **Save & Validate**，保存并验证配置。
-6. 运行 `THX_Output_Switcher.exe`，即可按预设顺序切换至下一个音频输出设备。
+- **System tray:** See the current output and THX status, switch devices, open Settings, or exit. Minimize-to-tray and launch-on-startup options are available.
+- **Redesigned Settings:** Chinese and English, light and dark themes, device aliases, custom icons, and offline-device filtering.
+- **One-click Refresh & reset:** Rediscover THX and restore output bindings after a THX reinstall or a Windows endpoint change. Ambiguous matches require confirmation.
+- **THX Helper monitoring:** While Settings is running, it checks the official helper and attempts a rate-limited start only if the THX front end is running and the helper executable exists.
+- **Foreground UI synchronization:** Align the official THX output dropdown without taking focus, or choose observe-only mode. This does not control app mixer highlighting.
+- **Switching safeguards:** Validate devices before switching, stop further writes on uncertain results, and never replay failed switches. Device cycling, unavailable-device skipping, and rapid-repeat protection remain available.
 
-每运行一次切换程序，轮转一次。
+### Download and setup
 
-请保留完整的解压目录结构，不要单独移动 EXE 文件或删除 `components` 文件夹。
+Download `THX-Output-Switcher_2.0.0.zip` from **Assets** on the [release page](https://github.com/davidstern626/Razer-THX-Output-Switcher/releases/tag/v2.0.0), not **Source code (zip)**. Extract the whole archive, keep the `components` folder, then run `THX_Output_Switcher_Settings.exe` to configure your output order. Switch through the tray or run `THX_Output_Switcher.exe`. If upgrading, point any existing Synapse shortcut at the new executable path.
 
-### 当前版本
-
-**v1.0.0**
-
-v1.0.0 为 Razer THX Output Switcher 的首个正式稳定公开版本。本版本增加了快速重复触发保护：在短时间内连续触发切换时，后续重复请求会被静默忽略，从而避免短时间内重复执行多个 THX 输出切换事务。不同 Razer 软件版本及音频设备环境下的实际表现仍可能有所差异。
-
----
-
-## 🇬🇧 English
-
-### Overview
-
-Razer THX Output Switcher is a lightweight Windows utility designed to quickly switch the physical audio output device used by Razer THX Spatial Audio.
-
-Users can configure multiple output devices and customize their switching order. Each invocation automatically selects the next device, eliminating the need to repeatedly change the output manually in the Razer application.
-
-For example:
-
-**Speakers → Wireless Headphones → Another Output Device → Speakers → …**
-
-### Features
-
-- **One-Click Device Cycling:** Each invocation switches to the next device in the configured order. Cycling automatically returns to the beginning after reaching the end of the list.
-- **Flexible Multi-Device Configuration:** Select participating audio devices and customize their enabled states and switching order.
-- **Skip Unavailable Devices:** Optionally skip currently unavailable devices to avoid switching to an unusable output.
-- **THX Physical Output Switching:** Directly switch the physical audio output device used by THX Spatial Audio without manually operating the Razer application.
-- **Preserve Windows Default Output:** Keep THX Spatial Audio as the Windows default playback device during normal switching.
-- **THX UI Synchronization:** When the THX application interface is accessible, synchronize its displayed output-device selection with the actual switching result.
-- **Graphical Device Management:** Use the standalone Settings application to discover devices, edit configurations, adjust their order, and save and validate settings.
-- **Fail-Closed Device Matching:** Avoid arbitrarily selecting an incorrect device when device identity is ambiguous or configuration validation fails.
-
-### System Requirements
-
-- 64-bit Windows.
-- A properly installed and functioning Razer THX Spatial Audio environment.
-- At least two compatible physical audio output devices.
-
-### Download and Usage
-
-1. Visit the repository's **Releases** page and download the latest Windows ZIP archive.
-2. Fully extract the archive to a permanent folder.
-3. Run `THX_Output_Switcher_Settings.exe`.
-4. Select the devices to include in cycling and configure their enabled states and switching order.
-5. Click **Save & Validate** to save and validate the configuration.
-6. Run `THX_Output_Switcher.exe` to switch to the next configured audio output device.
-
-Each invocation advances the device cycle by one step.
-
-Keep the complete extracted directory structure intact. Do not move the executable files individually or remove the `components` folder.
-
-### Current Version
-
-**v1.0.0**
-
-v1.0.0 is the first stable public release of Razer THX Output Switcher. This release adds rapid-repeat protection. When switching is triggered multiple times within a short interval, subsequent duplicate requests are silently ignored to avoid multiple THX output-switch transactions being executed in rapid succession. Actual behavior may still vary depending on the Razer software version and audio hardware configuration.
-
----
-
-## 🖼️ 界面展示 / UI Preview
-
-### 1. 本工具设置界面 / Tool Settings
-
-通过图形化界面管理参与轮转切换的音频设备，包括设备启用状态、切换顺序及配置验证。
-
-Manage audio devices through a graphical interface, including enabled states, cycling order, and configuration validation.
-
-![Razer THX Output Switcher Settings](Razer-THX-Output-Switcher-settings-preview.png)
-
-*注：图片经过隐私处理及视觉编辑，仅供界面展示。*
-
-*Note: This image has been privacy-redacted and visually edited for illustration purposes.*
-
-### 2. THX 输出设备界面同步 / THX Output Device UI Synchronization
-
-本工具切换 THX Spatial Audio 使用的物理输出设备后，在 THX 软件界面可访问的情况下，可将输出设备下拉框同步至当前选择的设备。
-
-After switching the physical output device used by THX Spatial Audio, the tool can synchronize the output-device dropdown in the THX application when its interface is accessible.
-
-![THX UI Synchronization](Razer-THX-Output-Switcher-thx-ui-sync-preview.png)
-
-*注：图片经过标注及视觉编辑，仅用于功能说明。界面同步取决于 THX 软件的可访问状态及兼容性。*
-
-*Note: This annotated and visually edited image illustrates the feature. UI synchronization depends on the THX application's accessibility and compatibility.*
+Targets Windows 10/11 x64 with a compatible, working Razer THX Spatial Audio installation. Real-world behavior across PCs, drivers, and THX versions has not been fully validated. The release does not bundle Razer DLLs.
 
 ---
 
